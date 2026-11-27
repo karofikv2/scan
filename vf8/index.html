@@ -361,6 +361,8 @@ mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;bor
 const API_URL = 'https://script.google.com/macros/s/AKfycbx1XQMGFbZSYXTvg2L6FW4KKl_u1nGOWJf6ygS2SFA_EsR6vFGugCW4iIm9pY6OBh9C/exec';
 const PWA_URL = 'https://karofikv2.github.io/scan/vf8/';
 const IS_PWA_HOST = /github\.io$/.test(location.hostname);
+// Khóa an toàn: chỉ cho chạy mã của chính app, chỉ gửi dữ liệu tới máy chủ Google của hội, không nhúng trang lạ
+if(IS_PWA_HOST){ const m = document.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"; document.head.appendChild(m); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
