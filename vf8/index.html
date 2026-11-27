@@ -8,6 +8,10 @@
  try{ raw=localStorage.getItem('vf8olive.v1'); }catch(e){}
  if(raw){ try{ to+='#import='+btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }catch(e){} }
  document.getElementById('go').href=to;
+ if(/googleusercontent\.com$|script\.google\.com$/.test(location.hostname)){ // mở qua link Apps Script: phải bấm để thoát khung
+  var g=document.getElementById('go'); g.target='_top'; g.textContent='Bấm vào đây để mở app mới'; g.style.cssText='display:inline-block;background:#1E2A5A;color:#fff;padding:14px 22px;border-radius:14px;text-decoration:none;margin-top:8px';
+  return;
+ }
  var done=function(){ location.replace(to); };
  try{ navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.filter(function(r){ return r.scope.indexOf('/scan/vf8/')>-1; }).map(function(r){ return r.unregister(); })); }).then(done, done); }catch(e){ done(); }
  setTimeout(done, 1500);
