@@ -1,6 +1,6 @@
 /* Service worker: cho app mở được khi mạng yếu / mất mạng.
    Khi sửa app, tăng số phiên bản CACHE để máy NPP tải bản mới ngay lập tức. */
-const CACHE = 'quet-xuat-kho-v2.4.0';
+const CACHE = 'quet-xuat-kho-v2.4.1';
 const ASSETS = [
   './',
   'index.html',
@@ -33,6 +33,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // App VF8 (thư mục /vf8/) có service worker riêng → không đụng tới
+  if (url.pathname.includes('/vf8/')) return;
   // Google Apps Script (gửi/nhận dữ liệu) → luôn đi mạng, không cache
   if (/(^|\.)script\.google(usercontent)?\.com$/.test(url.hostname) || url.hostname.endsWith('googleusercontent.com')) return;
   // Trang chính & zxing-worker.js: luôn ưu tiên lấy bản mới nhất từ mạng (no-store) để không bị kẹt bản cũ
